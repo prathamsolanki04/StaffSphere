@@ -1,0 +1,30 @@
+# Maven
+target/
+*.jar
+*.war
+!.mvn/wrapper/maven-wrapper.jar
+
+# Local environment / secrets (never commit database credentials)
+.env
+.env.*
+!.env.example
+application-local.properties
+application-*.local.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.metadata/
+*.launch
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log

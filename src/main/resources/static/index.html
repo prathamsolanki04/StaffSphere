@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StaffSphere &ndash; Employee Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+          crossorigin="anonymous">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+
+    <!-- ===================== SIDEBAR NAVIGATION ===================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <div class="sidebar-brand">
+            <div class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="8" r="3"></circle>
+                    <path d="M3 20v-1a6 6 0 0 1 12 0v1"></path>
+                    <path d="M17 11a3 3 0 1 0 0-6"></path>
+                    <path d="M17 14a5 5 0 0 1 4 5v1"></path>
+                </svg>
+            </div>
+            <div>
+                <span class="brand-name">StaffSphere</span>
+                <span class="brand-subtitle">Employee Management</span>
+            </div>
+            <button type="button" class="btn-close btn-close-white sidebar-close d-lg-none"
+                    id="sidebarCloseBtn" aria-label="Close navigation"></button>
+        </div>
+
+        <nav class="sidebar-nav mt-4">
+            <p class="sidebar-section-label">Workspace</p>
+
+            <button type="button" class="nav-link-item active" data-view="dashboard">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+                <span>Dashboard</span>
+            </button>
+
+            <button type="button" class="nav-link-item" data-view="employees">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                <span>Employees</span>
+            </button>
+
+            <button type="button" class="nav-link-item" data-view="add">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+                <span>Add Employee</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer mt-auto">
+            <div class="sidebar-footer-card">
+                <span class="footer-dot" aria-hidden="true"></span>
+                <div>
+                    <strong>StaffSphere</strong>
+                    <small>REST API connected</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+    <div class="sidebar-backdrop d-lg-none" id="sidebarBackdrop"></div>
+
+    <!-- ===================== MAIN CONTENT ===================== -->
+    <div class="app-content">
+        <header class="topbar">
+            <div class="d-flex align-items-center gap-3">
+                <button type="button" class="btn btn-icon d-lg-none" id="sidebarToggleBtn"
+                        aria-label="Open navigation">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round"><path d="M3 6h18"></path><path d="M3 12h18"></path><path d="M3 18h18"></path></svg>
+                </button>
+                <div>
+                    <span class="topbar-eyebrow">StaffSphere / <span id="topbarSection">Dashboard</span></span>
+                    <h1 class="topbar-title" id="pageTitle">Dashboard</h1>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" class="btn btn-primary btn-sm px-3" data-view="add">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+                    <span>Add Employee</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-area">
+
+            <!-- ===================== DASHBOARD VIEW ===================== -->
+            <section id="view-dashboard" class="app-view">
+                <div class="page-intro mb-4">
+                    <div>
+                        <h2>Workforce at a glance</h2>
+                        <p>Live figures calculated from your employee records.</p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="text-muted small d-none" id="dashboardLoading">Loading data...</span>
+                        <span class="live-pill"><span class="live-dot"></span> Live data</span>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4" id="statsRow">
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-blue" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path></svg>
+                            </div>
+                            <div class="stat-label">Total Employees</div>
+                            <div class="stat-value" id="statTotalEmployees">&mdash;</div>
+                            <div class="stat-hint">Active records in directory</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-teal" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path><path d="M9 9h.01"></path><path d="M9 13h.01"></path><path d="M9 17h.01"></path></svg>
+                            </div>
+                            <div class="stat-label">Departments</div>
+                            <div class="stat-value" id="statDepartments">&mdash;</div>
+                            <div class="stat-hint">Distinct teams represented</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-violet" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            </div>
+                            <div class="stat-label">Average Salary</div>
+                            <div class="stat-value" id="statAverageSalary">&mdash;</div>
+                            <div class="stat-hint">Per employee</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-amber" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                            </div>
+                            <div class="stat-label">Total Payroll</div>
+                            <div class="stat-value" id="statTotalPayroll">&mdash;</div>
+                            <div class="stat-hint">Combined monthly salaries</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-12 col-xl-7">
+                        <div class="panel h-100">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Department Breakdown</h3>
+                                    <p>Headcount and average salary by department</p>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0 data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Department</th>
+                                            <th class="text-end">Employees</th>
+                                            <th class="text-end">Average Salary</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="departmentBreakdownBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="panel-empty d-none" id="departmentBreakdownEmpty">
+                                No department data yet. Add your first employee to see the breakdown.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-xl-5">
+                        <div class="panel h-100">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Recent Employees</h3>
+                                    <p>Latest records added to the directory</p>
+                                </div>
+                                <button type="button" class="btn btn-link btn-sm text-decoration-none"
+                                        data-view="employees">View all</button>
+                            </div>
+                            <div id="recentEmployeesList" class="recent-list"></div>
+                            <div class="panel-empty d-none" id="recentEmployeesEmpty">
+                                No employees yet. <button type="button" class="btn btn-link p-0 align-baseline" data-view="add">Add an employee</button> to get started.
+                            </div>
+                            <div class="panel-footer d-none" id="newHiresBadge">
+                                <span class="badge-soft">0 new hires in the last 30 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== EMPLOYEE DIRECTORY VIEW ===================== -->
+            <section id="view-employees" class="app-view d-none">
+                <div class="page-intro mb-4">
+                    <div>
+                        <h2>Employee Directory</h2>
+                        <p>Search, filter and manage all employee records.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-sm" data-view="add">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+                        New Employee
+                    </button>
+                </div>
+
+                <div class="filter-bar mb-3">
+                    <div class="row g-2 align-items-center">
+                        <div class="col-12 col-md-5">
+                            <div class="input-group">
+                                <span class="input-group-text" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+                                         stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                                </span>
+                                <input type="search" id="searchInput" class="form-control"
+                                       placeholder="Search by name or email..." aria-label="Search employees by name or email">
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <label for="departmentFilter" class="visually-hidden">Filter by department</label>
+                            <select id="departmentFilter" class="form-select" aria-label="Filter by department">
+                                <option value="">All Departments</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-3 d-grid d-sm-flex">
+                            <button type="button" class="btn btn-outline-secondary" id="clearFiltersBtn">Clear Filters</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header panel-header-compact">
+                        <h3>All Employees</h3>
+                        <span class="results-count" id="resultsCount">Loading...</span>
+                    </div>
+
+                    <div class="alert alert-danger m-3 d-none" id="directoryError" role="alert"></div>
+
+                    <div class="text-center py-5 d-none" id="employeesLoading">
+                        <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
+                        <p class="text-muted mt-2 mb-0">Loading employees...</p>
+                    </div>
+
+                    <div class="table-responsive d-none" id="employeesTableWrapper">
+                        <table class="table table-hover align-middle mb-0 data-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Email</th>
+                                    <th>Department</th>
+                                    <th>Designation</th>
+                                    <th class="text-end">Salary</th>
+                                    <th>Joining Date</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employeesTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="empty-state d-none" id="employeesEmptyState">
+                        <div class="empty-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                        </div>
+                        <h4>No employees found</h4>
+                        <p id="employeesEmptyMessage">Try adjusting your search or filter, or add a new employee.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== ADD EMPLOYEE FORM VIEW ===================== -->
+            <section id="view-add" class="app-view d-none">
+                <div class="page-intro mb-4">
+                    <div>
+                        <h2>Add Employee</h2>
+                        <p>Create a new employee record in the directory.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-view="employees">Back to Directory</button>
+                </div>
+
+                <div class="panel form-panel">
+                    <form id="addEmployeeForm" novalidate>
+                        <div class="alert alert-danger d-none" id="addFormError" role="alert"></div>
+
+                        <h3 class="form-section-title">Personal Information</h3>
+                        <div class="row g-3 mb-4">
+                            <div class="col-12 col-md-6">
+                                <label for="add-firstName" class="form-label">First Name <span class="required">*</span></label>
+                                <input type="text" class="form-control" id="add-firstName" name="firstName"
+                                       maxlength="50" required placeholder="e.g. Aarav">
+                                <div class="invalid-feedback" data-error-for="firstName"></div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="add-lastName" class="form-label">Last Name <span class="required">*</span></label>
+                                <input type="text" class="form-control" id="add-lastName" name="lastName"
+                                       maxlength="50" required placeholder="e.g. Sharma">
+                                <div class="invalid-feedback" data-error-for="lastName"></div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="add-email" class="form-label">Email <span class="required">*</span></label>
+                                <input type="email" class="form-control" id="add-email" name="email"
+                                       maxlength="100" required placeholder="aarav.sharma@company.com">
+                                <div class="invalid-feedback" data-error-for="email"></div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="add-phone" class="form-label">Phone <span class="required">*</span></label>
+                                <input type="tel" class="form-control" id="add-phone" name="phone"
+                                       minlength="7" maxlength="25" required placeholder="+1 555 010 2345">
+                                <div class="invalid-feedback" data-error-for="phone"></div>
+                            </div>
+                        </div>
+
+                        <h3 class="form-section-title">Job Information</h3>
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <label for="add-department" class="form-label">Department <span class="required">*</span></label>
+                                <input type="text" class="form-control" id="add-department" name="department"
+                                       list="departmentSuggestions" maxlength="60" required placeholder="e.g. Engineering">
+                                <datalist id="departmentSuggestions"></datalist>
+                                <div class="invalid-feedback" data-error-for="department"></div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="add-designation" class="form-label">Designation <span class="required">*</span></label>
+                                <input type="text" class="form-control" id="add-designation" name="designation"
+                                       maxlength="80" required placeholder="e.g. Software Engineer">
+                                <div class="invalid-feedback" data-error-for="designation"></div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="add-salary" class="form-label">Salary <span class="required">*</span></label>
+                                <input type="number" class="form-control" id="add-salary" name="salary"
+                                       min="0.01" step="0.01" required placeholder="75000.00">
+                                <div class="invalid-feedback" data-error-for="salary"></div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="add-joiningDate" class="form-label">Joining Date <span class="required">*</span></label>
+                                <input type="date" class="form-control" id="add-joiningDate" name="joiningDate" required>
+                                <div class="invalid-feedback" data-error-for="joiningDate"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions mt-4">
+                            <button type="button" class="btn btn-outline-secondary" data-view="employees">Cancel</button>
+                            <button type="submit" class="btn btn-primary" id="addSubmitBtn">Create Employee</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ===================== EDIT EMPLOYEE FORM VIEW ===================== -->
+            <section id="view-edit" class="app-view d-none">
+                <div class="page-intro mb-4">
+                    <div>
+                        <h2>Edit Employee</h2>
+                        <p id="editSubtitle">Update employee information.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="editBackBtn">Back to Details</button>
+                </div>
+
+                <div class="panel form-panel">
+                    <form id="editEmployeeForm" novalidate>
+                        <input type="hidden" id="edit-id" name="id">
+                        <div class="alert alert-danger d-none" id="editFormError" role="alert"></div>
+
+                        <h3 class="form-section-title">Personal Information</h3>
+                        <div class="row g-3 mb-4">
+                            <div class="col-12 col-md-6">
+                                <label for="edit-firstName" class="form-label">First Name <span class="required">*</span></label>
+                                <input type="text" class="form-control" id="edit-firstName" name="firstName"
+                                       maxlength="50" required>
+                                <div class="invalid-feedback" data-error-for="firstName"></div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="edit-lastName" class="form-label">Last Name <span class="required">*</span></label>
+                                <input type="text" class="form-control" id="edit-lastName" name="lastName"
+                                       maxlength="50" required>
+                                <div class="invalid-feedback" data-error-for="lastName"></div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="edit-email" class="form-label">Email <span class="required">*</span></label>
+                                <input type="email" class="form-control" id="edit-email" name="email"
+                                       maxlength="100" required>
+                                <div class="invalid-feedback" data-error-for="email"></div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="edit-phone" class="form-label">Phone <span class="required">*</span></label>
+                                <input type="tel" class="form-control" id="edit-phone" name="phone"
+                                       minlength="7" maxlength="25" required>
+                                <div class="invalid-feedback" data-error-for="phone"></div>
+                            </div>
+                        </div>
+
+                        <h3 class="form-section-title">Job Information</h3>
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <label for="edit-department" class="form-label">Department <span class="required">*</span></label>
+                                <input type="text" class="form-control" id="edit-department" name="department"
+                                       list="editDepartmentSuggestions" maxlength="60" required>
+                                <datalist id="editDepartmentSuggestions"></datalist>
+                                <div class="invalid-feedback" data-error-for="department"></div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="edit-designation" class="form-label">Designation <span class="required">*</span></label>
+                                <input type="text" class="form-control" id="edit-designation" name="designation"
+                                       maxlength="80" required>
+                                <div class="invalid-feedback" data-error-for="designation"></div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="edit-salary" class="form-label">Salary <span class="required">*</span></label>
+                                <input type="number" class="form-control" id="edit-salary" name="salary"
+                                       min="0.01" step="0.01" required>
+                                <div class="invalid-feedback" data-error-for="salary"></div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="edit-joiningDate" class="form-label">Joining Date <span class="required">*</span></label>
+                                <input type="date" class="form-control" id="edit-joiningDate" name="joiningDate" required>
+                                <div class="invalid-feedback" data-error-for="joiningDate"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions mt-4">
+                            <button type="button" class="btn btn-outline-secondary" id="editCancelBtn">Cancel</button>
+                            <button type="submit" class="btn btn-primary" id="editSubmitBtn">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ===================== EMPLOYEE DETAILS VIEW ===================== -->
+            <section id="view-details" class="app-view d-none">
+                <div class="page-intro mb-4">
+                    <div>
+                        <h2>Employee Details</h2>
+                        <p>Full profile and employment information.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-view="employees">Back to Directory</button>
+                </div>
+
+                <div class="panel">
+                    <div class="profile-header">
+                        <div class="d-flex align-items-center gap-3 flex-wrap">
+                            <div class="profile-avatar" id="detailsAvatar" aria-hidden="true"></div>
+                            <div>
+                                <h3 class="profile-name mb-1" id="detailsFullName">&mdash;</h3>
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                    <span class="department-badge" id="detailsDesignation">&mdash;</span>
+                                    <span class="employee-id-pill" id="detailsEmployeeId"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 mt-3 mt-md-0">
+                            <button type="button" class="btn btn-outline-primary btn-sm" id="detailsEditBtn">Edit</button>
+                            <button type="button" class="btn btn-outline-danger btn-sm" id="detailsDeleteBtn">Delete</button>
+                        </div>
+                    </div>
+
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">First Name</span>
+                            <span class="detail-value" id="detailsFirstName">&mdash;</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Last Name</span>
+                            <span class="detail-value" id="detailsLastName">&mdash;</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Email</span>
+                            <span class="detail-value" id="detailsEmail">&mdash;</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Phone</span>
+                            <span class="detail-value" id="detailsPhone">&mdash;</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Department</span>
+                            <span class="detail-value" id="detailsDepartment">&mdash;</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Designation</span>
+                            <span class="detail-value" id="detailsDesignationValue">&mdash;</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Salary</span>
+                            <span class="detail-value" id="detailsSalary">&mdash;</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Joining Date</span>
+                            <span class="detail-value" id="detailsJoiningDate">&mdash;</span>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-danger m-3 d-none" id="detailsError" role="alert"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<!-- ===================== DELETE CONFIRMATION MODAL ===================== -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-body p-4 text-center">
+                <div class="delete-icon mx-auto mb-3" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                </div>
+                <h4 class="modal-title mb-2" id="deleteModalLabel">Delete employee?</h4>
+                <p class="text-muted mb-0">
+                    Are you sure you want to delete <strong id="deleteEmployeeName">this employee</strong>?
+                    This action cannot be undone.
+                </p>
+            </div>
+            <div class="modal-footer border-0 justify-content-center pb-4">
+                <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger px-4" id="confirmDeleteBtn">Delete Employee</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== NOTIFICATION TOASTS ===================== -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

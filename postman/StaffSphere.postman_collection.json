@@ -1,0 +1,114 @@
+{
+  "info": {
+    "name": "StaffSphere API",
+    "description": "REST API collection for StaffSphere Employee Management System. Base URL: http://localhost:8080",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "employeeId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Aarav\",\n  \"lastName\": \"Sharma\",\n  \"email\": \"aarav.sharma@example.com\",\n  \"phone\": \"+1 555 010 2345\",\n  \"department\": \"Engineering\",\n  \"designation\": \"Software Engineer\",\n  \"salary\": 85000.50,\n  \"joiningDate\": \"2026-01-15\"\n}"
+            },
+            "url": "{{baseUrl}}/api/employees"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Employees",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Employee By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/{{employeeId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Employee",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Aarav\",\n  \"lastName\": \"Sharma\",\n  \"email\": \"aarav.sharma@example.com\",\n  \"phone\": \"+1 555 010 2345\",\n  \"department\": \"Engineering\",\n  \"designation\": \"Senior Software Engineer\",\n  \"salary\": 95000.00,\n  \"joiningDate\": \"2026-01-15\"\n}"
+            },
+            "url": "{{baseUrl}}/api/employees/{{employeeId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Employee",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/employees/{{employeeId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Search Employees By Keyword",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/search?keyword=aarav"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Employees By Department",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/department/Engineering"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Distinct Departments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/departments"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Dashboard Statistics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/statistics"
+          },
+          "response": []
+        },
+        {
+          "name": "Combined Search And Department Filter",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees?keyword=aarav&department=Engineering"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
